@@ -1,3 +1,19 @@
+/* ---------- Colours that change with light / dark mode ---------- */
+:root {
+  color-scheme: light dark;
+  --bg: white;
+  --text: black;
+  --border: gainsboro;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: black;
+    --text: white;
+    --border: dimgray;
+  }
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -6,8 +22,8 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: white;
-  color: black;
+  background: var(--bg);
+  color: var(--text);
 }
 
 /* ---------- Logo (small, far left) ---------- */
@@ -19,4 +35,36 @@ body {
   display: block;
   height: 48px;
   width: auto;
+}
+
+/* ---------- Search bar ---------- */
+.topbar {
+  padding: 16px 24px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 6px 6px 6px 20px;
+}
+
+.search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+}
+
+.search button {
+  background: var(--text);
+  color: var(--bg);
+  border: none;
+  border-radius: 30px;
+  padding: 10px 20px;
+  font-size: 14px;
+  cursor: pointer;
 }
