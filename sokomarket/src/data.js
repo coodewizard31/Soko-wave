@@ -1,0 +1,117 @@
+export const categories = [
+  {
+    id: 1,
+    name: "Pharmacy",
+    icon: "💊",
+    tagline: "Care for your everyday.",
+    items: [
+      { id: 1, name: "Daily Recovery & Electrolytes", note: "Same-day dispatch", price: 32.5 },
+      { id: 2, name: "Botanical Zinc Barrier Spray", note: "In stock", price: 24.0 },
+      { id: 3, name: "Mineral Muscle & Joint Balm", note: "In stock", price: 19.5 },
+    ],
+  },
+  {
+    id: 2,
+    name: "Food",
+    icon: "🍴",
+    tagline: "Fresh from the market.",
+    items: [
+      { id: 4, name: "Sukuma Wiki Bundle", note: "Farm fresh", price: 3.0 },
+      { id: 5, name: "Maize Flour 2kg", note: "In stock", price: 2.5 },
+    ],
+  },
+  {
+    id: 3,
+    name: "Tech",
+    icon: "📱",
+    tagline: "Gadgets and gear.",
+    items: [
+      { id: 6, name: "Phone Charger 20W", note: "In stock", price: 12.0 },
+      { id: 7, name: "Wireless Earbuds", note: "Same-day dispatch", price: 35.0 },
+    ],
+  },
+  {
+    id: 4,
+    name: "Repair",
+    icon: "🔧",
+    tagline: "Fix it, do not bin it.",
+    items: [
+      { id: 8, name: "Phone Screen Repair", note: "Book a slot", price: 40.0 },
+      { id: 9, name: "Shoe Resole", note: "Book a slot", price: 8.0 },
+    ],
+  },
+  {
+    id: 5,
+    name: "Alcohol",
+    icon: "🍺",
+    tagline: "Cheers, responsibly.",
+    items: [
+      { id: 10, name: "Tusker Lager 500ml", note: "18+ only · In stock", price: 1.5 },
+      { id: 11, name: "Guinness Stout 500ml", note: "18+ only · In stock", price: 1.8 },
+      { id: 12, name: "Johnnie Walker Red Label 750ml", note: "18+ only · In stock", price: 22.0 },
+      { id: 13, name: "Smirnoff Vodka 750ml", note: "18+ only · In stock", price: 14.0 },
+      { id: 14, name: "Four Cousins Sweet Red Wine 750ml", note: "18+ only · In stock", price: 9.0 },
+      { id: 15, name: "Gilbey's Gin 750ml", note: "18+ only · Same-day dispatch", price: 13.0 },
+    ],
+  },
+  {
+    id: 6,
+    name: "Beauty",
+    icon: "💄",
+    tagline: "Look and feel good.",
+    items: [
+      { id: 16, name: "Shea Butter Body Cream 250ml", note: "In stock", price: 6.5 },
+      { id: 17, name: "Natural Hair Growth Oil", note: "In stock", price: 8.0 },
+      { id: 18, name: "Sunscreen SPF 50", note: "Same-day dispatch", price: 14.0 },
+      { id: 19, name: "African Black Soap Bar", note: "In stock", price: 3.5 },
+    ],
+  },
+  {
+    id: 7,
+    name: "Home",
+    icon: "🏠",
+    tagline: "Everything for your space.",
+    items: [
+      { id: 20, name: "LED Bulbs 9W (Pack of 4)", note: "In stock", price: 5.0 },
+      { id: 21, name: "Non-stick Frying Pan 28cm", note: "In stock", price: 15.0 },
+      { id: 22, name: "Cotton Bedsheet Set", note: "In stock", price: 24.0 },
+      { id: 23, name: "Rechargeable Lantern", note: "Same-day dispatch", price: 11.0 },
+    ],
+  },
+  {
+    id: 8,
+    name: "Fashion",
+    icon: "👕",
+    tagline: "Style that travels.",
+    items: [
+      { id: 24, name: "Kitenge Print Shirt", note: "In stock", price: 18.0 },
+      { id: 25, name: "Canvas Sneakers", note: "In stock", price: 28.0 },
+      { id: 26, name: "Leather Belt", note: "In stock", price: 12.0 },
+      { id: 27, name: "Kikoy Wrap", note: "In stock", price: 9.0 },
+    ],
+  },
+  {
+    id: 9,
+    name: "Sports",
+    icon: "⚽",
+    tagline: "Move more.",
+    items: [
+      { id: 28, name: "Football Size 5", note: "In stock", price: 14.0 },
+      { id: 29, name: "Yoga Mat 6mm", note: "In stock", price: 16.0 },
+      { id: 30, name: "Skipping Rope", note: "In stock", price: 4.0 },
+      { id: 31, name: "Steel Water Bottle 1L", note: "Same-day dispatch", price: 6.0 },
+    ],
+  },
+  {
+    id: 10,
+    name: "Stationery",
+    icon: "📚",
+    tagline: "Learn and create.",
+    items: [
+      { id: 32, name: "Exercise Books (Pack of 5)", note: "In stock", price: 4.0 },
+      { id: 33, name: "Ballpoint Pens (Box of 20)", note: "In stock", price: 3.5 },
+      { id: 34, name: "A4 Hardcover Notebook", note: "In stock", price: 5.0 },
+      { id: 35, name: "Scientific Calculator", note: "In stock", price: 15.0 },
+    ],
+  },
+];

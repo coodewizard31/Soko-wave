@@ -4,6 +4,8 @@
   --bg: white;
   --text: black;
   --border: gainsboro;
+  --muted: slategray;
+  --circle: gainsboro;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -11,6 +13,8 @@
     --bg: black;
     --text: white;
     --border: dimgray;
+    --muted: darkgray;
+    --circle: dimgray;
   }
 }
 
@@ -113,9 +117,79 @@ body {
   cursor: pointer;
 }
 
+/* ---------- Layout ---------- */
+.layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 0 24px 24px;
+}
+
+.left-column {
+  width: 340px;
+  flex-shrink: 0;
+}
+
+/* ---------- Rotating wheel ---------- */
+.wheel {
+  position: relative;
+  width: 340px;
+  height: 500px;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.wheel-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.circle {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: var(--circle);
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+}
+
+.label {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.wheel-item.centre .circle {
+  width: 90px;
+  height: 90px;
+  background: royalblue;
+  box-shadow: 0 0 20px lightskyblue;
+}
+
+.wheel-item.centre .label {
+  color: royalblue;
+  font-weight: bold;
+}
+
 /* ---------- Small screens ---------- */
 @media (max-width: 800px) {
-  .tutorial {
+
+  .tutorial,
+  .layout {
     flex-direction: column;
+  }
+
+  .left-column {
+    width: 100%;
   }
 }
