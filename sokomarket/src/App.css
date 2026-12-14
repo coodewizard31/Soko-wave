@@ -1,0 +1,22 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: white;
+  color: black;
+}
+
+/* ---------- Logo (small, far left) ---------- */
+.logo {
+  padding: 12px 24px 0;
+}
+
+.logo-img {
+  display: block;
+  height: 48px;
+  width: auto;
+}
