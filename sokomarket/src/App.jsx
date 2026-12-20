@@ -22,6 +22,7 @@ function App() {
   const [isAddCategoryOpen, setIsAddCategoryOpen] = useState(false);
   const [isAddItemOpen, setIsAddItemOpen] = useState(false);
   const [quickViewItem, setQuickViewItem] = useState(null);
+  const [gemsUnlocked, setGemsUnlocked] = useState(false);
   const [toasts, setToasts] = useState([]);
   const searchInputRef = useRef(null);
 
@@ -146,6 +147,25 @@ function App() {
     setAutoScroll(false);
   }
 
+  function handleRemoveCatalogItem(item) {
+    setCategories((prev) =>
+      prev.map((cat) => ({
+        ...cat,
+        items: cat.items.filter((i) => i.id !== item.id),
+      }))
+    );
+    setCart((prev) => {
+      if (!prev[item.id]) return prev;
+      const copy = { ...prev };
+      delete copy[item.id];
+      return copy;
+    });
+    if (quickViewItem?.id === item.id) {
+      setQuickViewItem(null);
+    }
+    showToast(`Removed "${item.name}"`);
+  }
+
   return (
     <div className="app-shell">
       <header className="navbar">
@@ -199,7 +219,7 @@ function App() {
               className="nav-btn-secondary"
               onClick={() => setIsAddItemOpen(true)}
             >
-              + Item
+              Sell Item
             </button>
 
             <button
@@ -207,7 +227,7 @@ function App() {
               className="nav-btn-secondary"
               onClick={() => setIsAddCategoryOpen(true)}
             >
-              + Category
+              New Aisle
             </button>
 
             <button
@@ -259,6 +279,12 @@ function App() {
               onUpdateQty={handleUpdateQty}
               onClearSearch={() => setSearchText("")}
               onQuickView={setQuickViewItem}
+              onRemoveItem={handleRemoveCatalogItem}
+              gemsUnlocked={gemsUnlocked}
+              onUnlockGems={(method) => {
+                setGemsUnlocked(true);
+                showToast(`Hidden Gems Ambience unlocked via ${method}`);
+              }}
             />
           </div>
         </div>
@@ -320,41 +346,51 @@ function App() {
                 <span className="amount">{quickViewItem.price.toLocaleString()}</span>
               </div>
 
-              {(cart[quickViewItem.id]?.qty || 0) === 0 ? (
+              <div className="qv-actions-row">
                 <button
                   type="button"
-                  className="btn-primary"
-                  onClick={() => handleAddToCart(quickViewItem)}
+                  className="btn-danger-ghost"
+                  onClick={() => handleRemoveCatalogItem(quickViewItem)}
                 >
-                  + Add to Bag
+                  Remove item
                 </button>
-              ) : (
-                <div className="qty-stepper">
+
+                {(cart[quickViewItem.id]?.qty || 0) === 0 ? (
                   <button
                     type="button"
-                    onClick={() =>
-                      handleUpdateQty(
-                        quickViewItem.id,
-                        cart[quickViewItem.id].qty - 1
-                      )
-                    }
+                    className="btn-primary"
+                    onClick={() => handleAddToCart(quickViewItem)}
                   >
-                    −
+                    + Add to Bag
                   </button>
-                  <span>{cart[quickViewItem.id].qty} in bag</span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleUpdateQty(
-                        quickViewItem.id,
-                        cart[quickViewItem.id].qty + 1
-                      )
-                    }
-                  >
-                    +
-                  </button>
-                </div>
-              )}
+                ) : (
+                  <div className="qty-stepper">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleUpdateQty(
+                          quickViewItem.id,
+                          cart[quickViewItem.id].qty - 1
+                        )
+                      }
+                    >
+                      −
+                    </button>
+                    <span>{cart[quickViewItem.id].qty} in bag</span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleUpdateQty(
+                          quickViewItem.id,
+                          cart[quickViewItem.id].qty + 1
+                        )
+                      }
+                    >
+                      +
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>
