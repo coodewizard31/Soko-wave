@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CategoryIcon } from "./Icons";
 
-const STEP_ANGLE = 34;
-const RADIUS = 300;
-const CENTRE_X = -150;
+const STEP_ANGLE = 27;
+const RADIUS = 285;
+const CENTRE_X = -145;
 const CENTRE_Y = 260;
 
 function PhotoOrIcon({ image, iconKey, alt }) {
@@ -33,24 +33,35 @@ function Wheel({
   const wheelRef = useRef(null);
   const locked = useRef(false);
   const touchStartY = useRef(0);
+  const activeRef = useRef(active);
+  const onSelectRef = useRef(onSelect);
   const [isPaused, setIsPaused] = useState(false);
   const total = categories.length;
+
+  useEffect(() => {
+    activeRef.current = active;
+  }, [active]);
+
+  useEffect(() => {
+    onSelectRef.current = onSelect;
+  }, [onSelect]);
 
   const stepTo = useCallback(
     (direction) => {
       if (total === 0) return;
-      const next = (active + direction + total) % total;
+      const next = (activeRef.current + direction + total) % total;
+      activeRef.current = next;
       setActive(next);
-      onSelect(next);
+      onSelectRef.current(next);
     },
-    [active, total, setActive, onSelect]
+    [total, setActive]
   );
 
   useEffect(() => {
     if (!autoScroll || isPaused || total === 0) return;
     const timer = setInterval(() => {
       stepTo(1);
-    }, 3400);
+    }, 2000);
     return () => clearInterval(timer);
   }, [autoScroll, isPaused, total, stepTo]);
 
@@ -103,13 +114,9 @@ function Wheel({
   }
 
   return (
-    <div
-      className="wheel-container"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-    >
+    <div className="wheel-container">
       <div className="wheel-topbar">
-        <span className="wheel-eyebrow">Categories</span>
+        <span className="wheel-eyebrow">Shop by Aisle</span>
         <div className="wheel-controls-group">
           <button
             type="button"
@@ -162,6 +169,8 @@ function Wheel({
       <div
         className="wheel"
         ref={wheelRef}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         tabIndex={0}
