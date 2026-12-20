@@ -247,4 +247,28 @@ export const categories = [
       { id: 68, name: "14\" Ring Light & Tripod Stand", note: "In stock", price: 3400, image: "https://images.unsplash.com/photo-1516961642265-531546e84af2?auto=format&fit=crop&w=500&q=80", desc: "Dimmable 3-tone LED ring light with 2m adjustable stand." },
     ],
   },
+  {
+    id: 23,
+    name: "Furniture",
+    iconKey: "armchair",
+    image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=400&q=80",
+    tagline: "Crafted comfort for living spaces.",
+    items: [
+      { id: 69, name: "Handcrafted Mvule Accent Chair", note: "In stock", price: 18500, image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=500&q=80", desc: "Kiln-dried solid hardwood frame with textured linen upholstery." },
+      { id: 70, name: "Woven Rattan Coffee Table", note: "Same-day dispatch", price: 12400, image: "https://images.unsplash.com/photo-1532372320572-cda25653a26d?auto=format&fit=crop&w=500&q=80", desc: "Minimalist living room centerpiece with lower storage shelf." },
+    ],
+  },
+  {
+    id: 24,
+    name: "Hidden Gems",
+    iconKey: "gem",
+    isPremiumGated: true,
+    image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=400&q=80",
+    tagline: "Secret spaces & private ambience.",
+    items: [
+      { id: 71, name: "Karura Canopy Tea Pavilion", note: "Private access", price: 1500, image: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=500&q=80", desc: "Secluded forest-edge deck with candlelit evening tea service and acoustic ambiance." },
+      { id: 72, name: "Lamu Courtyard Rooftop Lounge", note: "Ambience pass", price: 2200, image: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=500&q=80", desc: "Lantern-lit Swahili terrace hidden above old-town rooftops." },
+      { id: 73, name: "Karen Botanical Espresso Bar", note: "Members & Pass", price: 1800, image: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=500&q=80", desc: "Quiet greenhouse roastery tucked behind stone garden walls." },
+    ],
+  },
 ];
