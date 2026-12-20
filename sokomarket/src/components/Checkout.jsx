@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Trash2 } from "lucide-react";
 import { CategoryIcon } from "./Icons";
 
 const PAYMENT_METHODS = [
@@ -191,6 +192,16 @@ function Checkout({
                   <div className="cart-row-total">
                     KSh {(item.price * item.qty).toLocaleString()}
                   </div>
+
+                  <button
+                    type="button"
+                    className="cart-remove-btn"
+                    onClick={() => onUpdateQty(item.id, 0)}
+                    aria-label={`Remove ${item.name} from bag`}
+                    title="Remove from bag"
+                  >
+                    <Trash2 size={14} strokeWidth={2.2} />
+                  </button>
                 </div>
               ))}
             </div>
