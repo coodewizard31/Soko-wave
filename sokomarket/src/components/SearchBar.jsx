@@ -25,7 +25,7 @@ const SearchBar = forwardRef(function SearchBar({ value, onChange }, ref) {
       <input
         ref={ref}
         type="text"
-        placeholder="Search products, categories, or tags... (Press /)"
+        placeholder="Search groceries, electronics, services, repairs..."
         value={value}
         onChange={(e) => onChange(e.target.value)}
         aria-label="Search SokoMart items"
