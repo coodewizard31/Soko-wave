@@ -1,0 +1,56 @@
+import {
+  Baby,
+  Bike,
+  BookOpen,
+  Camera,
+  Car,
+  Coffee,
+  Droplets,
+  Dumbbell,
+  Hammer,
+  Home,
+  Leaf,
+  Music,
+  Package,
+  PawPrint,
+  Pill,
+  Scissors,
+  Shirt,
+  Smartphone,
+  Sparkles,
+  Tag,
+  Utensils,
+  Wine,
+  Wrench,
+} from "lucide-react";
+
+const ICON_MAP = {
+  pill: Pill,
+  utensils: Utensils,
+  smartphone: Smartphone,
+  wrench: Wrench,
+  tag: Tag,
+  wine: Wine,
+  sparkles: Sparkles,
+  home: Home,
+  shirt: Shirt,
+  dumbbell: Dumbbell,
+  book: BookOpen,
+  leaf: Leaf,
+  droplets: Droplets,
+  scissors: Scissors,
+  car: Car,
+  paw: PawPrint,
+  baby: Baby,
+  coffee: Coffee,
+  music: Music,
+  hammer: Hammer,
+  bike: Bike,
+  camera: Camera,
+  package: Package,
+};
+
+export function CategoryIcon({ iconKey, size = 22 }) {
+  const Icon = ICON_MAP[iconKey] || Package;
+  return <Icon size={size} strokeWidth={2} />;
+}
