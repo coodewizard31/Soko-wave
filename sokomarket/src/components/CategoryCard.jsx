@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Lock, Sparkles, Trash2 } from "lucide-react";
 import { CategoryIcon } from "./Icons";
 
 function getBadgeVariant(note = "") {
@@ -43,11 +44,18 @@ function CategoryCard({
   onUpdateQty,
   onClearSearch,
   onQuickView,
+  onRemoveItem,
+  gemsUnlocked,
+  onUnlockGems,
 }) {
   const [filter, setFilter] = useState("all");
   const [sortMode, setSortMode] = useState("featured");
+  const [passMethod, setPassMethod] = useState("M-Pesa");
 
   const isSearching = searchText.trim().length > 0;
+  const isLockedGate = Boolean(
+    category?.isPremiumGated && !isSearching && !gemsUnlocked
+  );
 
   const displayedItems = useMemo(() => {
     let items = [];
@@ -222,77 +230,133 @@ function CategoryCard({
           )}
         </div>
       ) : (
-        <div className="items-grid">
-          {displayedItems.map((item) => {
-            const qty = cart[item.id]?.qty || 0;
-            return (
-              <article
-                key={item.id}
-                className="item-card"
-                onClick={() => onQuickView(item)}
-              >
-                <div className="item-photo-wrap">
-                  <ProductThumb
-                    image={item.image}
-                    iconKey={item.iconKey}
-                    alt={item.name}
-                    className="item-photo"
-                  />
-                  <span className={`item-badge floating-badge ${getBadgeVariant(item.note)}`}>
-                    {item.note || "In stock"}
-                  </span>
-                </div>
-
-                <div className="item-card-body">
-                  {isSearching && (
-                    <span className="item-cat-tag">{item.categoryName}</span>
-                  )}
-                  <h3 className="item-name">{item.name}</h3>
-                </div>
-
-                <div
-                  className="item-card-bottom"
-                  onClick={(e) => e.stopPropagation()}
+        <div className={isLockedGate ? "glass-gate-container" : ""}>
+          <div className={`items-grid ${isLockedGate ? "blurred-ambience" : ""}`}>
+            {displayedItems.map((item) => {
+              const qty = cart[item.id]?.qty || 0;
+              return (
+                <article
+                  key={item.id}
+                  className="item-card"
+                  onClick={() => !isLockedGate && onQuickView(item)}
                 >
-                  <div className="item-price">
-                    <span className="currency">KSh</span>
-                    <span className="amount">{item.price.toLocaleString()}</span>
+                  <div className="item-photo-wrap">
+                    <ProductThumb
+                      image={item.image}
+                      iconKey={item.iconKey}
+                      alt={item.name}
+                      className="item-photo"
+                    />
+                    <span className={`item-badge floating-badge ${getBadgeVariant(item.note)}`}>
+                      {item.note || "In stock"}
+                    </span>
+                    {onRemoveItem && !isLockedGate && (
+                      <button
+                        type="button"
+                        className="floating-remove-btn"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onRemoveItem(item);
+                        }}
+                        aria-label={`Remove ${item.name}`}
+                        title={`Remove ${item.name}`}
+                      >
+                        <Trash2 size={14} strokeWidth={2.2} />
+                      </button>
+                    )}
                   </div>
 
-                  {qty === 0 ? (
-                    <button
-                      type="button"
-                      className="add-btn"
-                      onClick={() => onAddToCart(item)}
-                    >
-                      + Add
-                    </button>
-                  ) : (
-                    <div
-                      className="qty-stepper"
-                      aria-label={`Quantity for ${item.name}`}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => onUpdateQty(item.id, qty - 1)}
-                        aria-label="Decrease quantity"
-                      >
-                        −
-                      </button>
-                      <span>{qty}</span>
-                      <button
-                        type="button"
-                        onClick={() => onUpdateQty(item.id, qty + 1)}
-                        aria-label="Increase quantity"
-                      >
-                        +
-                      </button>
+                  <div className="item-card-body">
+                    {isSearching && (
+                      <span className="item-cat-tag">{item.categoryName}</span>
+                    )}
+                    <h3 className="item-name">{item.name}</h3>
+                  </div>
+
+                  <div
+                    className="item-card-bottom"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <div className="item-price">
+                      <span className="currency">KSh</span>
+                      <span className="amount">{item.price.toLocaleString()}</span>
                     </div>
-                  )}
+
+                    {qty === 0 ? (
+                      <button
+                        type="button"
+                        className="add-btn"
+                        disabled={isLockedGate}
+                        onClick={() => onAddToCart(item)}
+                      >
+                        + Add
+                      </button>
+                    ) : (
+                      <div
+                        className="qty-stepper"
+                        aria-label={`Quantity for ${item.name}`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => onUpdateQty(item.id, qty - 1)}
+                          aria-label="Decrease quantity"
+                        >
+                          −
+                        </button>
+                        <span>{qty}</span>
+                        <button
+                          type="button"
+                          onClick={() => onUpdateQty(item.id, qty + 1)}
+                          aria-label="Increase quantity"
+                        >
+                          +
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {isLockedGate && (
+            <div className="glass-gate-overlay" role="region" aria-label="Hidden Gems Ambience Pass">
+              <div className="glass-gate-card">
+                <div className="glass-lock-badge">
+                  <Lock size={18} />
                 </div>
-              </article>
-            );
-          })}
+                <span className="glass-eyebrow">
+                  <Sparkles size={12} />
+                  <span>Hidden Gems · Members Ambience</span>
+                </span>
+                <h3>Unlock Secret Places &amp; Ambience</h3>
+                <p>
+                  Get full access to curated hidden lounges, forest pavilions, and private rooftop ambience previews with reservation details.
+                </p>
+
+                <div className="glass-pay-methods">
+                  {["M-Pesa", "Card"].map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      className={`glass-pay-chip ${passMethod === m ? "active" : ""}`}
+                      onClick={() => setPassMethod(m)}
+                    >
+                      {m}
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  className="glass-unlock-btn"
+                  onClick={() => onUnlockGems?.(passMethod)}
+                >
+                  Unlock Ambience Pass · KSh 500
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       )}
     </section>
