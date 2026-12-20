@@ -1,35 +1,28 @@
 import { useState } from "react";
+import { Play, ShieldCheck, Truck, X } from "lucide-react";
 
 const VIDEO_SRC = "/tutorial.mp4";
 
 function TutorialVideo() {
   const [playing, setPlaying] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
-  const [dismissed, setDismissed] = useState(false);
-
-  if (dismissed) {
-    return (
-      <div className="tutorial-minimized">
-        <span>New to SokoMart?</span>
-        <button
-          type="button"
-          className="link-btn"
-          onClick={() => setDismissed(false)}
-        >
-          Show quick guide
-        </button>
-      </div>
-    );
-  }
 
   return (
     <section className="tutorial">
       <div className="tutorial-text">
-        <span className="tutorial-pill">Quick Guide</span>
-        <h3>How SokoMart works</h3>
+        <div className="commerce-trust-row">
+          <span className="trust-chip">
+            <Truck size={13} />
+            <span>Same-Day Local Dispatch</span>
+          </span>
+          <span className="trust-chip">
+            <ShieldCheck size={13} />
+            <span>Verified Merchants &amp; M-Pesa Protected</span>
+          </span>
+        </div>
+        <h1>Everything your city needs, delivered in hours.</h1>
         <p>
-          Spin the category wheel on the left, search across local aisles, and
-          check out in seconds with M-Pesa, card, or cash on delivery.
+          Shop fresh produce, electronics, home essentials, and vetted local services — free delivery on orders over KSh 3,000.
         </p>
       </div>
 
@@ -38,8 +31,8 @@ function TutorialVideo() {
           <div className="video-frame">
             {videoFailed ? (
               <div className="video-fallback">
-                <strong>3-Step Market Guide</strong>
-                <p>1. Spin the wheel · 2. Tap + Add · 3. Checkout with M-Pesa</p>
+                <strong>SokoMart Express</strong>
+                <p>Select an aisle · Add to bag · Pay seamlessly via M-Pesa or Card.</p>
               </div>
             ) : (
               <video
@@ -56,8 +49,9 @@ function TutorialVideo() {
                 setPlaying(false);
                 setVideoFailed(false);
               }}
+              aria-label="Close video"
             >
-              Close
+              <X size={15} />
             </button>
           </div>
         ) : (
@@ -67,15 +61,8 @@ function TutorialVideo() {
               className="play-btn"
               onClick={() => setPlaying(true)}
             >
-              ▶ Watch tutorial
-            </button>
-            <button
-              type="button"
-              className="dismiss-btn"
-              onClick={() => setDismissed(true)}
-              aria-label="Dismiss tutorial banner"
-            >
-              Hide
+              <Play size={14} fill="currentColor" />
+              <span>How it works</span>
             </button>
           </div>
         )}
