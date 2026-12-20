@@ -1,4 +1,5 @@
 import {
+  Armchair,
   Baby,
   Bike,
   BookOpen,
@@ -7,6 +8,7 @@ import {
   Coffee,
   Droplets,
   Dumbbell,
+  Gem,
   Hammer,
   Home,
   Leaf,
@@ -47,6 +49,8 @@ const ICON_MAP = {
   hammer: Hammer,
   bike: Bike,
   camera: Camera,
+  armchair: Armchair,
+  gem: Gem,
   package: Package,
 };
 
